@@ -15,7 +15,7 @@ const ORIGIN = 'https://johnson.kolli.in';
 
 // Order of the prev/next links (and of projects on the site)
 const ORDER = ['zonny001', 'zonnyhelper', 'geospatial-foundry', 'complaint-agent', 'genai-data-viz',
-  'finance-tracker', 'devops-insightbot', 'line-following-robot'];
+  'finance-tracker', 'scrollwise', 'devops-insightbot', 'line-following-robot'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const icon = (name, cls = 'ui-icon') => `<svg class="${cls}" aria-hidden="true"><use href="/assets/icons.svg#i-${name}"/></svg>`;
@@ -49,7 +49,7 @@ function parseKit(slug) {
   }
   const captions = name => Object.fromEntries((sections[name] || '').split('\n')
     .map(l => l.match(/^- (\S+)\s+[—-]\s+(.+)$/)).filter(Boolean).map(m => [m[1], m[2].trim()]));
-  const shotCaps = captions('Screenshots'), termCaps = captions('Terminal captures'), diagCaps = captions('Diagrams');
+  const shotCaps = captions('Screenshots'), termCaps = captions('Terminal captures'), diagCaps = captions('Diagrams'), videoCaps = captions('Video');
   // Listed files first, in the order project.md lists them; anything unlisted after, by name
   const byList = (files, caps) => { const order = Object.keys(caps); const rank = f => (order.indexOf(f) + 1) || 999; return files.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)); };
   const list = (sub, ext) => { const d = path.join(dir, sub); return fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith(ext)).sort() : []; };
@@ -57,6 +57,7 @@ function parseKit(slug) {
     slug, dir, meta, sections,
     shots: byList(list('screenshots', '.png'), shotCaps).map(f => ({ file: f, caption: shotCaps[f] || '' })),
     diagrams: byList(list('diagrams', '.svg'), diagCaps).map(f => ({ file: f, caption: diagCaps[f] || '' })),
+    videos: byList(list('video', '.mp4'), videoCaps).map(f => ({ file: f, caption: videoCaps[f] || '' })),
     terms: byList(list('terminal', '.txt'), termCaps).map(f => ({ file: f, caption: termCaps[f] || '', text: fs.readFileSync(path.join(dir, 'terminal', f), 'utf8').replace(/\r\n/g, '\n').trimEnd() })),
   };
 }
@@ -74,6 +75,18 @@ async function buildImages(kit) {
       const dst = path.join(out, `${base}-${w}.webp`);
       if (!fs.existsSync(dst) || fs.statSync(dst).mtimeMs < fs.statSync(src).mtimeMs)
         await sharp(src).resize({ width: Math.min(w, meta.width) }).webp({ quality: 78 }).toFile(dst);
+    }
+  }
+  // Videos are copied as they are (keep them small, under ~5 MB). An optional <name>-poster.png becomes a WebP poster.
+  for (const v of kit.videos) {
+    const base = v.file.replace(/\.mp4$/, '');
+    fs.copyFileSync(path.join(kit.dir, 'video', v.file), path.join(out, v.file));
+    v.src = `/assets/projects/${kit.slug}/${v.file}`;
+    const poster = path.join(kit.dir, 'video', `${base}-poster.png`);
+    if (fs.existsSync(poster)) {
+      const meta = await sharp(poster).metadata();
+      v.w = meta.width; v.h = meta.height; v.poster = `/assets/projects/${kit.slug}/${base}-poster.webp`;
+      await sharp(poster).webp({ quality: 78 }).toFile(path.join(out, `${base}-poster.webp`));
     }
   }
   // Diagrams are served as SVG (small once compressed, sharp at any zoom). They're shown via <img>, so any
@@ -138,6 +151,14 @@ function page(kit, prev, next) {
           <h2>Architecture</h2>
           <div class="cs-diagram">${DIAGRAMS[m.diagram]}</div>
         </section>` : '';
+
+  const videos = kit.videos.length ? section('Promo video', kit.videos.map(v => `
+          <figure class="cs-video">
+            <video controls playsinline preload="none"${v.poster ? ` poster="${v.poster}" width="${v.w}" height="${v.h}"` : ''}>
+              <source src="${v.src}" type="video/mp4">
+            </video>
+            ${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}
+          </figure>`).join('')) : '';
 
   const terms = kit.terms.length ? section('From the terminal', kit.terms.map(t => `
           <figure class="cs-term">
@@ -205,7 +226,7 @@ function page(kit, prev, next) {
       ${gallery}
 
       <div class="cs-layout">
-        <article class="cs-body">${section('Overview', md('Overview'))}${diagram}${section('How it works', md('How it works'))}${kitDiagrams}${section('Features', md('Features'))}${section('Results', md('Results'))}${section('Challenges and decisions', md('Challenges and decisions'))}${terms}${section('Run it', md('Run it'))}${section('About these captures', md('Note on these captures'), 'cs-note')}
+        <article class="cs-body">${section('Overview', md('Overview'))}${diagram}${section('How it works', md('How it works'))}${kitDiagrams}${section('Features', md('Features'))}${videos}${section('Results', md('Results'))}${section('Challenges and decisions', md('Challenges and decisions'))}${terms}${section('Run it', md('Run it'))}${section('About these captures', md('Note on these captures'), 'cs-note')}
         </article>
 
         <aside class="cs-aside" aria-label="At a glance">

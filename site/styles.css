@@ -483,6 +483,12 @@ svg { display: block; }
 .cs-diagram-fig img { display: block; width: 100%; height: auto; }
 .cs-diagram-fig figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 .cs-diagram-fig figcaption .mono { color: var(--accent); font-size: 12.5px; white-space: nowrap; }
+.cs-video { margin: 0; }
+.cs-video video {
+  display: block; width: 100%; max-width: 340px; height: auto;
+  border: 1px solid var(--border); border-radius: var(--radius); background: #000;
+}
+.cs-video figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.5; max-width: 72ch; }
 .cs-term { margin: 0 0 28px; }
 .cs-term .term__body {
   min-height: 0; font-size: 12.5px; line-height: 1.6; max-height: 520px; overflow: auto;
