@@ -5,42 +5,45 @@
 @font-face { font-family: "IBM Plex Sans"; src: url(/assets/fonts/plex-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url(/assets/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
 
-/* ================= Tokens (light is the default) ================= */
+/* ================= Tokens: Limonaia (light is the default) =================
+   --accent is safe for text; --accent-fill (lemon) is only for solid fills and glows. */
 :root[data-theme="dark"] {
-  --bg: #0E1116;
-  --surface: #161B22;
-  --surface-2: #1C222B;
-  --border: #262D36;
-  --text: #E6EAF0;
-  --muted: #8B95A3;
-  --accent: #4FD1C5;
-  --accent-soft: rgba(79, 209, 197, .12);
-  --amber: #F6C177;
-  --amber-soft: rgba(246, 193, 119, .12);
-  --ok: #7EE787;
-  --danger: #F47067;
-  --nav-bg: rgba(22, 27, 34, .8);
-  --dot: rgba(230, 234, 240, .06);
-  --on-accent: #0E1116;
+  --bg: #1D2A4A;
+  --surface: #243357;
+  --surface-2: #2B3B63;
+  --border: #3A4A73;
+  --text: #F1EBDF;
+  --muted: #B4BBCD;
+  --accent: #F5CF1C;
+  --accent-soft: rgba(245, 207, 28, .12);
+  --accent-fill: #F5CF1C;
+  --amber: #F2A878;
+  --amber-soft: rgba(242, 168, 120, .12);
+  --ok: #8FDB9B;
+  --danger: #FF9A92;
+  --nav-bg: rgba(29, 42, 74, .82);
+  --dot: rgba(241, 235, 223, .07);
+  --on-accent: #1D2A4A;
   color-scheme: dark;
 }
 :root,
 :root[data-theme="light"] {
-  --bg: #F6F7F9;
-  --surface: #FFFFFF;
-  --surface-2: #F0F2F5;
-  --border: #E2E5EA;
-  --text: #12161C;
-  --muted: #5B6472;
-  --accent: #0F8A80;
-  --accent-soft: rgba(15, 138, 128, .1);
-  --amber: #B7791F;
-  --amber-soft: rgba(183, 121, 31, .1);
-  --ok: #1A7F37;
-  --danger: #CF222E;
-  --nav-bg: rgba(255, 255, 255, .8);
-  --dot: rgba(18, 22, 28, .08);
-  --on-accent: #FFFFFF;
+  --bg: #F1EBDF;
+  --surface: #FAF6ED;
+  --surface-2: #E9E2D2;
+  --border: #DBD2BD;
+  --text: #1D2A4A;
+  --muted: #515C77;
+  --accent: #735C00;
+  --accent-soft: rgba(115, 92, 0, .1);
+  --accent-fill: #F5CF1C;
+  --amber: #9A4A12;
+  --amber-soft: rgba(154, 74, 18, .1);
+  --ok: #1F6B34;
+  --danger: #B3261E;
+  --nav-bg: rgba(241, 235, 223, .82);
+  --dot: rgba(29, 42, 74, .1);
+  --on-accent: #1D2A4A;
   color-scheme: light;
 }
 
@@ -71,7 +74,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 svg { display: block; }
-::selection { background: var(--accent); color: var(--on-accent); }
+::selection { background: var(--accent-fill); color: var(--on-accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter); }
@@ -103,7 +106,7 @@ svg { display: block; }
 }
 .btn--sm { height: 34px; padding: 0 12px; font-size: 14px; border-radius: 8px; }
 .btn--sm .ui-icon { width: 16px; height: 16px; }
-.btn--primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn--primary { background: var(--accent-fill); color: var(--on-accent); font-weight: 600; }
 .btn--primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
 .btn--primary { position: relative; overflow: hidden; }
 .btn--primary::after {
@@ -404,6 +407,10 @@ svg { display: block; }
 .cert__logo { width: 24px; height: 24px; flex: none; display: grid; place-items: center; color: var(--muted); }
 .cert__logo .si { width: 24px; height: 24px; }
 .cert:hover .cert__logo .si { color: var(--b, var(--accent)); }
+/* On navy, lift brand colours toward bone so dark logos stay visible */
+[data-theme="dark"] .pills li:hover .si,
+[data-theme="dark"] .logos .si:hover,
+[data-theme="dark"] .cert:hover .cert__logo .si { color: color-mix(in srgb, var(--b, var(--accent)) 50%, var(--text)); }
 .cert__logo--text {
   width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
   font: 600 9px/1 var(--f-mono); color: var(--muted);
@@ -537,7 +544,7 @@ svg { display: block; }
   box-shadow: 0 24px 64px -24px rgba(0, 0, 0, .45);
 }
 .resume[open] { display: flex; flex-direction: column; }
-.resume::backdrop { background: rgba(14, 17, 22, .55); }
+.resume::backdrop { background: rgba(29, 42, 74, .6); }
 .resume__bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--border);
@@ -547,7 +554,7 @@ svg { display: block; }
 .resume__body { position: relative; flex: 1; background: #E9ECF0; }
 .resume__frame { display: block; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .2s; }
 .resume__frame.ready { opacity: 1; }
-.resume__loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: #5B6472; }
+.resume__loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: #515C77; }
 .resume__frame.ready + .resume__loading, .resume__loading[hidden] { display: none; }
 html.modal-open { overflow: hidden; }
 
@@ -578,7 +585,7 @@ html.modal-open { overflow: hidden; }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(38% 48% at 78% 38%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(38% 48% at 78% 38%, color-mix(in srgb, var(--accent-fill) 24%, transparent), transparent 70%),
     radial-gradient(32% 42% at 12% 72%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 70%);
   animation: drift 16s ease-in-out infinite alternate;
 }

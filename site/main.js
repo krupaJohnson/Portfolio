@@ -10,7 +10,7 @@
   function syncTheme() {
     var t = root.getAttribute('data-theme');
     toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#0E1116' : '#F6F7F9');
+    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#1D2A4A' : '#F1EBDF');
   }
   syncTheme();
   toggle.addEventListener('click', function () {

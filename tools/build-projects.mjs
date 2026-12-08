@@ -181,7 +181,7 @@ function page(kit, prev, next) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(m.title)} · Kolli Krupa Johnson</title>
   <meta name="description" content="${esc(m.tagline)}">
-  <meta name="theme-color" content="#F6F7F9">
+  <meta name="theme-color" content="#F1EBDF">
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="article">
   <meta property="og:title" content="${esc(m.title)} · Kolli Krupa Johnson">
